@@ -292,9 +292,15 @@ export default function App() {
 
             {/* Bottom Footprint (Desktop Only in this col ideally, but let's keep it simple) */}
             <div className="bg-[var(--border)] p-2 px-3 hidden lg:flex justify-between items-center border-t-2 border-[var(--border)] transition-colors">
-                <p className="text-[7px] font-black text-[var(--bg)] tracking-[0.4em] uppercase">
-                  Mathematical Equilibrium
-                </p>
+                <div className="flex items-center gap-2">
+                  <p className="text-[7px] font-black text-[var(--bg)] tracking-[0.4em] uppercase">
+                    Mathematical Equilibrium
+                  </p>
+                  <span className="text-[7px] font-black text-[var(--bg)] opacity-40 uppercase tracking-[0.4em]">|</span>
+                  <a href="https://waseemanjum.com" target="_blank" rel="noopener noreferrer" className="text-[7px] font-black text-[var(--bg)] tracking-[0.4em] uppercase hover:underline">
+                    Build by Waseem Anjum
+                  </a>
+                </div>
                 <div className="flex gap-2">
                   <div className="w-6 h-3 border border-[var(--card-bg)] opacity-30 px-1 flex items-center justify-center">
                     <span className="text-[5px] font-bold text-[var(--card-bg)]">v2.0</span>
@@ -368,9 +374,14 @@ export default function App() {
 
       {/* Mobile-Only Footer */}
       <div className="lg:hidden bg-[var(--border)] p-3 flex justify-between items-center transition-colors">
-        <p className="text-[8px] font-black text-[var(--bg)] tracking-[0.3em] uppercase">
-          Mathematical Equilibrium
-        </p>
+        <div className="flex flex-col">
+          <p className="text-[8px] font-black text-[var(--bg)] tracking-[0.3em] uppercase">
+            Mathematical Equilibrium
+          </p>
+          <a href="https://waseemanjum.com" target="_blank" rel="noopener noreferrer" className="text-[7px] font-black text-[var(--bg)] tracking-[0.3em] uppercase opacity-60 mt-1">
+            Build by Waseem Anjum
+          </a>
+        </div>
         <div className="flex gap-2">
           <div className="w-8 h-4 bg-bau-red" />
           <div className="w-8 h-4 bg-bau-blue" />
