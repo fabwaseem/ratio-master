@@ -135,6 +135,27 @@ export default function App() {
     solve(id, val, { w1, h1, w2, h2 });
   };
 
+  const scaleAll = (mult: number) => {
+    const vW1 = parseFloat(w1) || 0;
+    const vH1 = parseFloat(h1) || 0;
+    const vW2 = parseFloat(w2) || 0;
+    const vH2 = parseFloat(h2) || 0;
+
+    if (vW1 && vH1) {
+      const nw1 = Math.round(vW1 * mult).toString();
+      const nh1 = Math.round(vH1 * mult).toString();
+      setW1(nw1);
+      setH1(nh1);
+      
+      if (vW2 && vH2) {
+        const nw2 = Math.round(vW2 * mult).toString();
+        const nh2 = Math.round(vH2 * mult).toString();
+        setW2(nw2);
+        setH2(nh2);
+      }
+    }
+  };
+
   const swap = () => {
     const oldW1 = w1, oldH1 = h1, oldW2 = w2, oldH2 = h2;
     setW1(oldH1); setH1(oldW1);
@@ -175,18 +196,39 @@ export default function App() {
   const refStyle = getPreviewStyles(w1, h1);
 
   const startWidth = useRef(0);
+  const startHeight = useRef(0);
 
   const handleDragStart = () => {
     startWidth.current = parseFloat(w2) || 0;
+    startHeight.current = parseFloat(h2) || 0;
   };
 
   const handleDrag = (_: any, info: any) => {
-    if (!startWidth.current) return;
+    if (!startWidth.current || !startHeight.current) return;
+    
+    // We calculate based on the total offset from the start of the drag
+    // total pixels moved by cursor = info.offset.x / y
     const visualWidth = targetStyle.width || 1;
-    const pxToUnit = startWidth.current / visualWidth;
-    const deltaUnits = info.offset.x * pxToUnit;
-    const newW = Math.max(1, Math.round(startWidth.current + deltaUnits));
-    handleUpdate('w2', newW.toString());
+    const visualHeight = targetStyle.height || 1;
+    
+    const pxToUnitX = startWidth.current / visualWidth;
+    const pxToUnitY = startHeight.current / visualHeight;
+    
+    // Calculate new units directly from cumulative cursor displacement
+    const newW = Math.round(startWidth.current + (info.offset.x * pxToUnitX));
+    const newH = Math.round(startHeight.current + (info.offset.y * pxToUnitY));
+    
+    const clampedW = Math.max(1, newW);
+    const clampedH = Math.max(1, newH);
+    
+    const sW = clampedW.toString();
+    const sH = clampedH.toString();
+    
+    // Update both to sync ratio design
+    setW2(sW);
+    setH2(sH);
+    setW1(sW);
+    setH1(sH);
   };
 
   return (
@@ -258,29 +300,24 @@ export default function App() {
               />
             </div>
 
-            <div className="space-y-4">
-              <span className="text-[11px] font-black uppercase tracking-[0.2em] text-gray-500">Quick Scale Factor</span>
-              <div className="grid grid-cols-3 gap-3">
-                {[0.5, 1.5, 2, 3, 4, 8].map((mult) => (
-                  <button
-                    key={mult}
-                    onClick={() => {
-                      const baseW = parseFloat(w1) || 0;
-                      const baseH = parseFloat(h1) || 0;
-                      if (baseW && baseH) {
-                        const nextW = Math.round(baseW * mult);
-                        const nextH = Math.round(baseH * mult);
-                        setW1(nextW.toString());
-                        setH1(nextH.toString());
-                      }
-                    }}
-                    className="bau-btn bg-[var(--bg)] border-2 text-xs font-black p-3 hover:bg-bau-blue hover:text-white transition-all shadow-[var(--bau-shadow)]"
-                  >
-                    {mult}x
-                  </button>
-                ))}
+              {/* Multipliers Block */}
+              <div className="space-y-4">
+                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-gray-500">Quick Scale Factor</span>
+                <div className="grid grid-cols-3 gap-3">
+                  {[0.5, 1.5, 2, 3, 4, 8].map((mult, i) => {
+                    const colors = ['bg-bau-red', 'bg-bau-blue', 'bg-bau-yellow', 'bg-bau-blue', 'bg-bau-red', 'bg-bau-yellow'];
+                    return (
+                      <button
+                        key={mult}
+                        onClick={() => scaleAll(mult)}
+                        className={`bau-btn ${colors[i % colors.length]} ${i % 3 === 2 ? 'text-bau-black' : 'text-white'} border-2 text-xs font-black p-3 hover:scale-105 active:scale-95`}
+                      >
+                        {mult}x
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
 
             <button 
               onClick={swap}
@@ -383,9 +420,12 @@ export default function App() {
                       dragElastic={0}
                       onDragStart={handleDragStart}
                       onDrag={handleDrag}
+                      // Key to perfection: we reset the handle's local transform to 0 
+                      // because the parent is resizing in real-time to match the mouse position
+                      style={{ x: 0, y: 0 }}
                       className="bau-handle bottom-[-20px] right-[-20px]"
                     >
-                       <Move size={20} className="rotate-45" />
+                       <Move size={20} className="stroke-[3px] rotate-45" />
                     </motion.div>
                     
                     {/* Architectural Labels */}
