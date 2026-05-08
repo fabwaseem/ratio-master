@@ -22,9 +22,9 @@
     --accent: #D02020;
     --pattern-color: #121212;
     --pattern-opacity: 0.08;
-    --bau-shadow: 4px 4px 0px 0px #121212;
-    --bau-shadow-lg: 8px 8px 0px 0px #121212;
-    --preset-shadow: 4px 4px 0px 0px #121212;
+    --bau-shadow: 2px 2px 0px 0px #121212;
+    --bau-shadow-lg: 4px 4px 0px 0px #121212;
+    --preset-shadow: 2px 2px 0px 0px #121212;
   }
 
   .dark {
@@ -35,9 +35,9 @@
     --accent: #F0C020;
     --pattern-color: #F0F0F0;
     --pattern-opacity: 0.05;
-    --bau-shadow: 4px 4px 0px 0px #F0C020;
-    --bau-shadow-lg: 8px 8px 0px 0px #F0C020;
-    --preset-shadow: 4px 4px 0px 0px rgba(255, 255, 255, 0.1);
+    --bau-shadow: 2px 2px 0px 0px #F0C020;
+    --bau-shadow-lg: 4px 4px 0px 0px #F0C020;
+    --preset-shadow: 2px 2px 0px 0px rgba(255, 255, 255, 0.1);
   }
 
   body {
@@ -51,17 +51,17 @@
 
 @layer components {
   .bau-card {
-    @apply bg-[var(--card-bg)] border-2 md:border-4 border-[var(--border)] rounded-none shadow-[var(--bau-shadow)] transition-all;
+    @apply bg-[var(--card-bg)] border-2 border-[var(--border)] rounded-none shadow-[var(--bau-shadow)] transition-all;
   }
 
   .bau-input {
-    @apply bg-[var(--card-bg)] border-2 md:border-4 border-[var(--border)] rounded-none px-5 py-4 font-mono text-xl text-[var(--fg)]
+    @apply bg-[var(--card-bg)] border-2 border-[var(--border)] rounded-none px-4 py-2 font-mono text-lg text-[var(--fg)]
            transition-all outline-none focus:bg-bau-yellow/10 focus:shadow-[var(--bau-shadow-lg)];
   }
 
   .bau-btn {
-    @apply relative px-6 py-3 border-2 md:border-4 border-[var(--border)] rounded-none font-bold text-sm tracking-widest text-[var(--fg)]
-           shadow-[var(--bau-shadow)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all;
+    @apply relative px-4 py-2 border-2 border-[var(--border)] rounded-none font-bold text-xs tracking-widest text-[var(--fg)]
+           shadow-[var(--bau-shadow)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all;
   }
 
   .bau-circle {
@@ -69,7 +69,7 @@
   }
 
   .bau-handle {
-    @apply absolute w-10 h-10 rounded-full bg-bau-red border-4 border-[var(--border)] shadow-[var(--bau-shadow)]
+    @apply absolute w-8 h-8 rounded-full bg-bau-red border-2 border-[var(--border)] shadow-[var(--bau-shadow)]
            cursor-nwse-resize active:scale-95 transition-transform flex items-center justify-center text-white z-50;
   }
 }

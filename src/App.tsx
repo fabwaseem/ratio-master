@@ -28,7 +28,7 @@ interface RatioInputProps {
 
 const RatioInput = ({ label, value, onChange, id, placeholder, symbol }: RatioInputProps) => (
   <div className="flex flex-col gap-3 w-full group">
-    <label htmlFor={id} className="text-[12px] uppercase tracking-[0.2em] font-black text-[var(--fg)] ml-1 border-l-4 border-bau-red pl-2 transition-colors">
+    <label htmlFor={id} className="text-[10px] uppercase tracking-[0.2em] font-black text-[var(--fg)] ml-1 border-l-2 border-bau-red pl-2 transition-colors">
       {label}
     </label>
     <div className="relative">
@@ -72,26 +72,10 @@ export default function App() {
   const [isDark, setIsDark] = useState(false);
   const [copied, setCopied] = useState<InputId | null>(null);
   
-  const canvasRef = useRef<HTMLDivElement>(null);
-  const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
-
   useEffect(() => {
     if (isDark) document.documentElement.classList.add('dark');
     else document.documentElement.classList.remove('dark');
   }, [isDark]);
-
-  useEffect(() => {
-    const observer = new ResizeObserver((entries) => {
-      for (let entry of entries) {
-        setCanvasSize({
-          width: entry.contentRect.width,
-          height: entry.contentRect.height
-        });
-      }
-    });
-    if (canvasRef.current) observer.observe(canvasRef.current);
-    return () => observer.disconnect();
-  }, []);
 
   const solve = useCallback((id: InputId, val: string, vals: { w1: string, h1: string, w2: string, h2: string }) => {
     const current = { ...vals, [id]: val };
@@ -172,327 +156,224 @@ export default function App() {
     setTimeout(() => setCopied(null), 2000);
   };
 
-  const getPreviewStyles = (w: string, h: string) => {
-    const width = parseFloat(w) || 0;
-    const height = parseFloat(h) || 0;
-    if (width === 0 || height === 0) return { width: 0, height: 0 };
-    
-    const ratio = width / height;
-    const canvasRatio = (canvasSize.width || 1) / (canvasSize.height || 1);
-
-    let finalW, finalH;
-    if (ratio > canvasRatio) {
-      finalW = canvasSize.width * 0.7;
-      finalH = finalW / ratio;
-    } else {
-      finalH = canvasSize.height * 0.7;
-      finalW = finalH * ratio;
-    }
-
-    return { width: finalW, height: finalH };
-  };
-
-  const targetStyle = getPreviewStyles(w2, h2);
-  const refStyle = getPreviewStyles(w1, h1);
-
-  const startWidth = useRef(0);
-  const startHeight = useRef(0);
-
-  const handleDragStart = () => {
-    startWidth.current = parseFloat(w2) || 0;
-    startHeight.current = parseFloat(h2) || 0;
-  };
-
-  const handleDrag = (_: any, info: any) => {
-    if (!startWidth.current || !startHeight.current) return;
-    
-    // We calculate based on the total offset from the start of the drag
-    // total pixels moved by cursor = info.offset.x / y
-    const visualWidth = targetStyle.width || 1;
-    const visualHeight = targetStyle.height || 1;
-    
-    const pxToUnitX = startWidth.current / visualWidth;
-    const pxToUnitY = startHeight.current / visualHeight;
-    
-    // Calculate new units directly from cumulative cursor displacement
-    const newW = Math.round(startWidth.current + (info.offset.x * pxToUnitX));
-    const newH = Math.round(startHeight.current + (info.offset.y * pxToUnitY));
-    
-    const clampedW = Math.max(1, newW);
-    const clampedH = Math.max(1, newH);
-    
-    const sW = clampedW.toString();
-    const sH = clampedH.toString();
-    
-    // Update both to sync ratio design
-    setW2(sW);
-    setH2(sH);
-    setW1(sW);
-    setH1(sH);
-  };
-
   return (
     <div className="min-h-screen p-0 md:p-0 lg:p-0 overflow-x-hidden bg-[var(--bg)] selection:bg-bau-yellow selection:text-bau-black transition-colors duration-300">
       
       {/* Bauhaus Header / Navigation */}
-      <nav className="border-b-4 border-[var(--border)] bg-[var(--card-bg)] p-6 lg:p-10 flex flex-col md:flex-row items-center justify-between gap-8 relative z-50 transition-colors">
-        <div className="flex items-center gap-6">
-          <div className="flex -space-x-4">
-            <div className="w-12 h-12 bau-circle bg-bau-red border-4 border-bau-black z-30" />
-            <div className="w-12 h-12 bg-bau-blue border-4 border-bau-black z-20" />
-            <div className="w-12 h-12 bg-bau-yellow border-4 border-bau-black rotate-45 z-10" />
+      <nav className="border-b-2 border-[var(--border)] bg-[var(--card-bg)] p-3 lg:p-4 flex flex-col md:flex-row items-center justify-between gap-4 relative z-50 transition-colors">
+        <div className="flex items-center gap-3">
+          <div className="flex -space-x-3">
+            <div className="w-8 h-8 bau-circle bg-bau-red border-2 border-bau-black z-30" />
+            <div className="w-8 h-8 bg-bau-blue border-2 border-bau-black z-20" />
+            <div className="w-8 h-8 bg-bau-yellow border-2 border-bau-black rotate-45 z-10" />
           </div>
           <div>
-            <h1 className="text-4xl lg:text-5xl font-black uppercase leading-none tracking-tighter text-[var(--fg)]">
+            <h1 className="text-2xl lg:text-3xl font-black uppercase leading-none tracking-tighter text-[var(--fg)]">
               Ratio<span className="text-bau-red">Master</span>
             </h1>
-            <div className="flex items-center gap-2 mt-1">
-              <span className="h-1 w-12 bg-[var(--border)]" />
-              <p className="text-[10px] font-black tracking-[0.4em] text-gray-500 uppercase">Constructivist Precision • v2.0</p>
+            <div className="flex items-center gap-2 mt-0.5">
+              <span className="h-0.5 w-6 bg-[var(--border)]" />
+              <p className="text-[8px] font-black tracking-[0.4em] text-gray-500 uppercase">Constructivist Precision</p>
             </div>
           </div>
         </div>
         
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
            <button 
             onClick={() => setIsDark(!isDark)}
-            className="bau-btn bg-[var(--card-bg)] text-[var(--fg)] flex items-center justify-center p-0 w-14 h-14"
+            className="bau-btn bg-[var(--card-bg)] text-[var(--fg)] flex items-center justify-center p-0 w-10 h-10"
           >
-            {isDark ? <Sun size={24} /> : <Moon size={24} />}
+            {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <button 
             onClick={clear}
-            className="bau-btn bg-bau-red text-white flex items-center justify-center p-0 w-14 h-14 active:shadow-none"
+            className="bau-btn bg-bau-red text-white flex items-center justify-center p-0 w-10 h-10 active:shadow-none"
             title="Wipe Composition"
           >
-            <Trash2 size={24} />
+            <Trash2 size={18} />
           </button>
         </div>
       </nav>
 
       {/* Main Construct */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-140px)]">
+      <div className="flex flex-col lg:grid lg:grid-cols-[40%_60%] min-h-[calc(100vh-80px)]">
         
-        {/* Sidebar Controls */}
-        <div className="lg:col-span-4 border-r-0 lg:border-r-4 border-[var(--border)] p-8 lg:p-12 space-y-12 bg-[var(--card-bg)] transition-colors">
+        {/* INPUT ZONE (Mobile: Top / Desktop: Split) */}
+        <div className="flex flex-col lg:contents">
           
-          {/* Reference Input Block */}
-          <div className="space-y-10 group">
-            <div className="flex items-center gap-4">
-              <div className="w-8 h-8 bg-bau-blue border-4 border-bau-black" />
-              <h2 className="text-2xl font-black uppercase tracking-tighter text-[var(--fg)]">The Reference</h2>
+          {/* Reference Column (Left Top on Desktop) */}
+          <div className="order-1 lg:row-start-1 lg:col-start-1 border-b-2 lg:border-b-0 lg:border-r-2 border-[var(--border)] p-4 lg:p-6 space-y-4 bg-[var(--card-bg)] transition-colors">
+            <div className="flex items-center gap-3">
+              <div className="w-5 h-5 bg-bau-blue border-2 border-bau-black" />
+              <h2 className="text-lg font-black uppercase tracking-tighter text-[var(--fg)]">Reference</h2>
             </div>
             
-            <div className="space-y-8">
+            <div className="grid grid-cols-2 gap-3 pb-2">
               <RatioInput 
-                label="Base Width" 
+                label="Base W" 
                 id="w1" 
                 value={w1} 
                 onChange={(v) => handleUpdate('w1', v)} 
                 symbol="W1"
               />
               <RatioInput 
-                label="Base Height" 
+                label="Base H" 
                 id="h1" 
                 value={h1} 
                 onChange={(v) => handleUpdate('h1', v)} 
                 symbol="H1"
               />
             </div>
+          </div>
 
-              {/* Multipliers Block */}
-              <div className="space-y-4">
-                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-gray-500">Quick Scale Factor</span>
-                <div className="grid grid-cols-3 gap-3">
-                  {[0.5, 1.5, 2, 3, 4, 8].map((mult, i) => {
-                    const colors = ['bg-bau-red', 'bg-bau-blue', 'bg-bau-yellow', 'bg-bau-blue', 'bg-bau-red', 'bg-bau-yellow'];
-                    return (
-                      <button
-                        key={mult}
-                        onClick={() => scaleAll(mult)}
-                        className={`bau-btn ${colors[i % colors.length]} ${i % 3 === 2 ? 'text-bau-black' : 'text-white'} border-2 text-xs font-black p-3 hover:scale-105 active:scale-95`}
-                      >
-                        {mult}x
-                      </button>
-                    );
-                  })}
+          {/* Results/Target Zone (Mobile: 2nd / Desktop: Right Side) */}
+          <div className="order-2 lg:row-start-1 lg:row-span-2 lg:col-start-2 relative overflow-hidden bg-[var(--bg)] flex flex-col border-b-2 lg:border-b-0 border-[var(--border)]">
+            <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-[var(--pattern-opacity)]" 
+                 style={{ backgroundImage: `radial-gradient(var(--pattern-color) 2px, transparent 2px)`, backgroundSize: '30px 30px' }} />
+            
+            <div className="flex-1 p-4 lg:p-8 flex flex-col relative z-10 justify-center">
+              <div className="flex items-center justify-between mb-4 lg:mb-8">
+                <div className="bau-card bg-[var(--card-bg)] px-3 py-1.5 flex items-center gap-3 border-2 border-[var(--border)]">
+                   <div className="flex flex-col">
+                     <span className="text-[7px] font-black uppercase tracking-[0.2em] text-gray-500">Ratio</span>
+                     <span className="text-lg font-mono font-black text-bau-blue">
+                       {w1 && h1 ? (parseFloat(w1) / parseFloat(h1)).toFixed(2) : '0.00'}:1
+                     </span>
+                   </div>
+                   <div className="w-[2px] h-6 bg-bau-red" />
+                   <Maximize2 size={16} className="text-bau-red stroke-[3px]" />
                 </div>
               </div>
 
-            <button 
-              onClick={swap}
-              className="bau-btn w-full bg-bau-yellow text-bau-black flex items-center justify-center gap-3 py-5 shadow-[var(--bau-shadow)]"
-            >
-              <ArrowRightLeft size={20} className="stroke-[3px]" />
-              SWAP DIMENSIONS
-            </button>
+              <div className="grid grid-cols-1 gap-4 lg:gap-6 w-full max-w-lg mx-auto">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-[10px] font-black uppercase tracking-[0.3em] text-bau-red">Width (X)</label>
+                  <div className="relative">
+                    <input 
+                      type="text"
+                      inputMode="decimal"
+                      value={w2}
+                      onChange={(e) => handleUpdate('w2', e.target.value)}
+                      className="w-full bg-[var(--card-bg)] border-2 border-[var(--border)] p-3 lg:p-5 text-3xl lg:text-5xl font-black font-mono text-[var(--fg)] outline-none focus:bg-bau-blue/5 transition-all shadow-[var(--bau-shadow)]"
+                    />
+                    {w2 && (
+                      <button 
+                        onClick={() => copyToClipboard('w2', w2)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-[var(--fg)] hover:text-bau-blue transition-all"
+                      >
+                        {copied === 'w2' ? <Check size={18} className="text-bau-red" /> : <Copy size={18} />}
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-[10px] font-black uppercase tracking-[0.3em] text-bau-blue">Height (Y)</label>
+                  <div className="relative">
+                    <input 
+                      type="text"
+                      inputMode="decimal"
+                      value={h2}
+                      onChange={(e) => handleUpdate('h2', e.target.value)}
+                      className="w-full bg-[var(--card-bg)] border-2 border-[var(--border)] p-3 lg:p-5 text-3xl lg:text-5xl font-black font-mono text-[var(--fg)] outline-none focus:bg-bau-red/5 transition-all shadow-[var(--bau-shadow)]"
+                    />
+                    {h2 && (
+                      <button 
+                        onClick={() => copyToClipboard('h2', h2)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-[var(--fg)] hover:text-bau-red transition-all"
+                      >
+                        {copied === 'h2' ? <Check size={18} className="text-bau-red" /> : <Copy size={18} />}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Footprint (Desktop Only in this col ideally, but let's keep it simple) */}
+            <div className="bg-[var(--border)] p-2 px-3 hidden lg:flex justify-between items-center border-t-2 border-[var(--border)] transition-colors">
+                <p className="text-[7px] font-black text-[var(--bg)] tracking-[0.4em] uppercase">
+                  Mathematical Equilibrium
+                </p>
+                <div className="flex gap-2">
+                  <div className="w-6 h-3 border border-[var(--card-bg)] opacity-30 px-1 flex items-center justify-center">
+                    <span className="text-[5px] font-bold text-[var(--card-bg)]">v2.0</span>
+                  </div>
+                  <div className="w-6 h-3 bg-bau-red" />
+                  <div className="w-6 h-3 bg-bau-blue" />
+                </div>
+            </div>
           </div>
 
-          {/* Preset Sector */}
-          <div className="space-y-8 pt-10 border-t-4 border-[var(--border)]">
-            <h3 className="text-sm font-black uppercase tracking-[0.3em] text-gray-400">Standard Primitives</h3>
-            <div className="grid grid-cols-2 gap-4">
-              {PRESETS.map((preset) => (
-                <button
-                  key={preset.name}
-                  onClick={() => {
-                    setW1(preset.w.toString());
-                    setH1(preset.h.toString());
-                    if (w2) {
-                      const res = (parseFloat(w2) * preset.h) / preset.w;
-                      setH2(res.toString().includes('.') ? res.toFixed(2) : res.toString());
-                    }
-                  }}
-                  className="group relative flex flex-col p-5 border-2 md:border-4 border-[var(--border)] bau-card !shadow-[var(--preset-shadow)] hover:bg-bau-blue hover:text-white transition-all overflow-hidden"
+          {/* Control Utility Zone (Mobile: 3rd / Desktop: Left Bottom) */}
+          <div className="order-3 lg:row-start-2 lg:col-start-1 lg:border-r-2 border-[var(--border)] p-4 lg:p-6 bg-[var(--card-bg)] space-y-6">
+            <div className="space-y-4">
+              <div className="flex flex-col gap-4">
+                <button 
+                  onClick={swap}
+                  className="bau-btn w-full bg-bau-yellow text-bau-black flex items-center justify-center gap-3 py-2.5 shadow-[var(--bau-shadow)]"
                 >
-                  <div className={`absolute top-0 right-0 w-12 h-12 ${preset.color} border-l-2 md:border-l-4 border-b-2 md:border-b-4 border-[var(--border)] group-hover:bg-white`} />
-                  <span className="text-xl font-black text-[var(--fg)] group-hover:text-white">{preset.name}</span>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest mt-1 opacity-60 text-[var(--fg)] group-hover:text-white">
-                    {preset.w} × {preset.h}
-                  </span>
+                  <ArrowRightLeft size={16} className="stroke-[3px]" />
+                  <span className="font-black tracking-widest text-[10px]">SWAP AXES</span>
                 </button>
-              ))}
+
+                <div className="space-y-2">
+                  <span className="text-[9px] font-black uppercase tracking-[0.3em] text-gray-500 border-l-2 border-bau-yellow pl-2">Quick Scale</span>
+                  <div className="grid grid-cols-6 lg:grid-cols-3 gap-1.5">
+                    {[0.5, 1.5, 2, 3, 4, 8].map((mult, i) => {
+                      const colors = ['bg-bau-red', 'bg-bau-blue', 'bg-bau-yellow', 'bg-bau-blue', 'bg-bau-red', 'bg-bau-yellow'];
+                      return (
+                        <button
+                          key={mult}
+                          onClick={() => scaleAll(mult)}
+                          className={`bau-btn ${colors[i % colors.length]} ${i % 3 === 2 ? 'text-bau-black' : 'text-white'} border-2 text-[8px] font-black p-1.5 hover:scale-105 active:shadow-none`}
+                        >
+                          {mult}x
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-4 border-t-2 border-[var(--border)]">
+              <h3 className="text-[9px] font-black uppercase tracking-[0.3em] text-gray-400">Presets</h3>
+              <div className="grid grid-cols-3 gap-1.5">
+                {PRESETS.map((preset) => (
+                  <button
+                    key={preset.name}
+                    onClick={() => {
+                      setW1(preset.w.toString());
+                      setH1(preset.h.toString());
+                      if (w2) {
+                        const res = (parseFloat(w2) * preset.h) / preset.w;
+                        setH2(res.toString().includes('.') ? res.toFixed(2) : res.toString());
+                      }
+                    }}
+                    className="group relative flex flex-col p-2.5 border-2 border-[var(--border)] bau-card !shadow-[var(--preset-shadow)] hover:bg-bau-blue hover:text-white transition-all overflow-hidden"
+                  >
+                    <div className={`absolute top-0 right-0 w-4 h-4 ${preset.color} border-l-2 border-b-2 border-[var(--border)] group-hover:bg-white`} />
+                    <span className="text-xs font-black text-[var(--fg)] group-hover:text-white">{preset.name}</span>
+                    <span className="text-[7px] font-mono font-bold uppercase tracking-widest mt-0.5 opacity-60 text-[var(--fg)] group-hover:text-white">
+                      {preset.w}×{preset.h}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Visualization Sector */}
-        <div className="lg:col-span-8 flex flex-col relative overflow-hidden bg-[var(--bg)]">
-          
-          <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-[var(--pattern-opacity)]" 
-               style={{ backgroundImage: `radial-gradient(var(--pattern-color) 2px, transparent 2px)`, backgroundSize: '30px 30px' }} />
-
-          {/* Canvas Body */}
-          <div className="flex-1 p-8 lg:p-20 flex flex-col relative z-10">
-            
-            <div className="flex items-center justify-between mb-12">
-              <div className="flex flex-col">
-                <span className="text-[10px] font-black border-l-4 border-bau-red pl-2 uppercase tracking-[0.4em] text-[var(--fg)]">Visual Composition</span>
-                <span className="text-4xl font-black tracking-tighter text-[var(--fg)] mt-1">THE SOLVER</span>
-              </div>
-              <div className="bau-card bg-[var(--card-bg)] px-6 py-4 flex items-center gap-6">
-                 <div className="flex flex-col">
-                   <span className="text-[8px] font-black uppercase tracking-[0.2em] text-gray-500">Fixed Ratio</span>
-                   <span className="text-2xl font-mono font-black text-bau-blue">
-                     {w1 && h1 ? (parseFloat(w1) / parseFloat(h1)).toFixed(2) : '0.00'}:1
-                   </span>
-                 </div>
-                 <div className="w-[2px] h-10 bg-[var(--border)] opacity-20" />
-                 <Maximize2 className="text-bau-red stroke-[3px]" />
-              </div>
-            </div>
-
-            {/* Draggable Area */}
-            <div 
-              ref={canvasRef}
-              className="flex-1 bau-card !bg-[var(--card-bg)] relative flex items-center justify-center p-12 overflow-hidden overflow-x-hidden min-h-[500px]"
-            >
-              {/* Reference Ghost */}
-              {refStyle.width > 0 && (
-                <div 
-                  style={{ width: `${refStyle.width}px`, height: `${refStyle.height}px` }}
-                  className="absolute border-4 border-bau-blue/40 border-dashed bg-bau-blue/5 pointer-events-none flex items-start p-6 transition-all duration-500"
-                >
-                  <span className="text-[10px] font-black text-bau-blue uppercase tracking-[0.4em] scale-110 ml-2">REFERENCE_BOUNDS</span>
-                </div>
-              )}
-
-              {/* Active Target Rect */}
-              <AnimatePresence>
-                {targetStyle.width > 0 && (
-                  <motion.div
-                    layout
-                    style={{ width: `${targetStyle.width}px`, height: `${targetStyle.height}px` }}
-                    className="relative bg-bau-red/10 border-4 border-bau-red bau-card flex items-center justify-center group/rect transition-all duration-300"
-                  >
-                    <div className="flex flex-col items-center">
-                      <div className="w-12 h-12 bau-circle bg-bau-red text-white mb-4 border-4 border-bau-black rotate-45">
-                        <Maximize2 size={24} />
-                      </div>
-                      <span className="text-3xl font-mono font-black text-[var(--fg)]">{w2} × {h2}</span>
-                      <span className="text-[10px] font-black text-bau-red mt-2 tracking-[0.2em] uppercase">Active Variable Scale</span>
-                    </div>
-
-                    {/* Resize Handle (Circle) */}
-                    <motion.div
-                      drag
-                      dragMomentum={false}
-                      dragElastic={0}
-                      onDragStart={handleDragStart}
-                      onDrag={handleDrag}
-                      // Key to perfection: we reset the handle's local transform to 0 
-                      // because the parent is resizing in real-time to match the mouse position
-                      style={{ x: 0, y: 0 }}
-                      className="bau-handle bottom-[-20px] right-[-20px]"
-                    >
-                       <Move size={20} className="stroke-[3px] rotate-45" />
-                    </motion.div>
-                    
-                    {/* Architectural Labels */}
-                    <div className="absolute -left-16 top-1/2 -translate-y-1/2 -rotate-90 text-[11px] text-bau-black font-black tracking-[0.4em] bg-bau-yellow border-2 border-bau-black px-2 py-1">
-                      H2_{h2}PX
-                    </div>
-                    <div className="absolute top-[-36px] left-1/2 -translate-x-1/2 text-[11px] text-white font-black tracking-[0.4em] bg-bau-blue border-2 border-bau-black px-2 py-1">
-                      W2_{w2}PX
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Target Input Strip */}
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 relative z-20">
-              <div className="relative">
-                <RatioInput 
-                  label="Target Width" 
-                  id="w2" 
-                  value={w2} 
-                  onChange={(v) => handleUpdate('w2', v)} 
-                  symbol="X"
-                />
-                {w2 && (
-                  <button 
-                    onClick={() => copyToClipboard('w2', w2)}
-                    className="absolute right-12 bottom-5 p-1 text-[var(--fg)] hover:text-bau-blue transition-colors"
-                  >
-                    {copied === 'w2' ? <Check size={20} className="text-bau-red" /> : <Copy size={20} />}
-                  </button>
-                )}
-              </div>
-              <div className="relative">
-                <RatioInput 
-                  label="Target Height" 
-                  id="h2" 
-                  value={h2} 
-                  onChange={(v) => handleUpdate('h2', v)} 
-                  symbol="Y"
-                />
-                {h2 && (
-                  <button 
-                    onClick={() => copyToClipboard('h2', h2)}
-                    className="absolute right-12 bottom-5 p-1 text-[var(--fg)] hover:text-bau-blue transition-colors"
-                  >
-                    {copied === 'h2' ? <Check size={20} className="text-bau-red" /> : <Copy size={20} />}
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Footprint */}
-          <div className="bg-[var(--border)] p-6 flex flex-col md:flex-row justify-between items-center gap-6 border-t-4 border-[var(--border)] transition-colors">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bau-circle bg-bau-yellow" />
-                <p className="text-[10px] font-black text-[var(--bg)] tracking-widest max-w-[200px]">
-                  FORM FOLLOWS FUNCTION • ARCHITECTURAL GRID ALIGNED
-                </p>
-              </div>
-              <div className="flex gap-4">
-                <div className="w-12 h-6 border-2 border-[var(--card-bg)] opacity-30" />
-                <div className="w-12 h-6 bg-bau-red" />
-                <div className="w-12 h-6 bg-bau-blue" />
-              </div>
-          </div>
+      {/* Mobile-Only Footer */}
+      <div className="lg:hidden bg-[var(--border)] p-3 flex justify-between items-center transition-colors">
+        <p className="text-[8px] font-black text-[var(--bg)] tracking-[0.3em] uppercase">
+          Mathematical Equilibrium
+        </p>
+        <div className="flex gap-2">
+          <div className="w-8 h-4 bg-bau-red" />
+          <div className="w-8 h-4 bg-bau-blue" />
         </div>
       </div>
     </div>
