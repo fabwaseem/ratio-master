@@ -1,49 +1,69 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Bauhaus Primary Palette */
+  --color-bau-red: #D02020;
+  --color-bau-blue: #1040C0;
+  --color-bau-yellow: #F0C020;
+  --color-bau-black: #121212;
+  --color-bau-canvas: #F0F0F0;
 }
 
 @layer base {
   :root {
-    --bg: #F8F9FA;
-    --fg: #0F172A;
+    --bg: #F0F0F0;
+    --fg: #121212;
     --card-bg: #FFFFFF;
-    --border: #E2E8F0;
-    --accent: #3B82F6;
-    --accent-soft: rgba(59, 130, 246, 0.1);
-    --input-bg: #FFFFFF;
+    --border: #121212;
+    --accent: #D02020;
+    --bau-shadow: 4px 4px 0px 0px #121212;
+    --bau-shadow-lg: 8px 8px 0px 0px #121212;
   }
 
   .dark {
-    --bg: #0F172A;
-    --fg: #F1F5F9;
-    --card-bg: #1E293B;
-    --border: #334155;
-    --accent: #60A5FA;
-    --accent-soft: rgba(96, 165, 250, 0.15);
-    --input-bg: #0F172A;
+    --bg: #121212;
+    --fg: #F0F0F0;
+    --card-bg: #1A1A1A;
+    --border: #F0F0F0;
+    --accent: #F0C020;
+    --bau-shadow: 4px 4px 0px 0px #F0C020;
+    --bau-shadow-lg: 8px 8px 0px 0px #F0C020;
   }
 
   body {
-    @apply bg-[var(--bg)] text-[var(--fg)] font-sans antialiased transition-colors duration-300;
+    @apply bg-[var(--bg)] text-[var(--fg)] font-sans antialiased transition-colors duration-300 uppercase tracking-tight;
+  }
+
+  h1, h2, h3 {
+    @apply font-black tracking-tighter;
   }
 }
 
 @layer components {
-  .glass-card {
-    @apply bg-[var(--card-bg)] border border-[var(--border)] rounded-[2rem] shadow-sm transition-all;
-  }
-  
-  .tactile-input {
-    @apply bg-[var(--input-bg)] border border-[var(--border)] rounded-2xl px-5 py-4 font-mono text-lg text-[var(--fg)]
-           transition-all focus:border-[var(--accent)] focus:ring-4 focus:ring-[var(--accent-soft)] outline-none;
+  .bau-card {
+    @apply bg-[var(--card-bg)] border-2 md:border-4 border-[var(--border)] rounded-none shadow-[var(--bau-shadow)] transition-all;
   }
 
-  .drag-handle {
-    @apply absolute w-8 h-8 rounded-full bg-[var(--accent)] border-4 border-[var(--card-bg)] shadow-lg 
-           cursor-nwse-resize active:scale-90 transition-transform flex items-center justify-center text-white;
+  .bau-input {
+    @apply bg-[var(--card-bg)] border-2 md:border-4 border-[var(--border)] rounded-none px-5 py-4 font-mono text-xl 
+           transition-all outline-none focus:bg-bau-yellow/10 focus:shadow-[var(--bau-shadow-lg)];
+  }
+
+  .bau-btn {
+    @apply relative px-6 py-3 border-2 md:border-4 border-[var(--border)] rounded-none font-bold text-sm tracking-widest 
+           shadow-[var(--bau-shadow)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all;
+  }
+
+  .bau-circle {
+    @apply rounded-full flex items-center justify-center;
+  }
+
+  .bau-handle {
+    @apply absolute w-10 h-10 rounded-full bg-bau-red border-4 border-bau-black shadow-[4px_4px_0px_0px_black]
+           cursor-nwse-resize active:scale-95 transition-transform flex items-center justify-center text-white z-50;
   }
 }
