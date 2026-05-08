@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --bg: #F8F9FA;
+    --fg: #0F172A;
+    --card-bg: #FFFFFF;
+    --border: #E2E8F0;
+    --accent: #3B82F6;
+    --accent-soft: rgba(59, 130, 246, 0.1);
+    --input-bg: #FFFFFF;
+  }
+
+  .dark {
+    --bg: #0F172A;
+    --fg: #F1F5F9;
+    --card-bg: #1E293B;
+    --border: #334155;
+    --accent: #60A5FA;
+    --accent-soft: rgba(96, 165, 250, 0.15);
+    --input-bg: #0F172A;
+  }
+
+  body {
+    @apply bg-[var(--bg)] text-[var(--fg)] font-sans antialiased transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[var(--card-bg)] border border-[var(--border)] rounded-[2rem] shadow-sm transition-all;
+  }
+  
+  .tactile-input {
+    @apply bg-[var(--input-bg)] border border-[var(--border)] rounded-2xl px-5 py-4 font-mono text-lg text-[var(--fg)]
+           transition-all focus:border-[var(--accent)] focus:ring-4 focus:ring-[var(--accent-soft)] outline-none;
+  }
+
+  .drag-handle {
+    @apply absolute w-8 h-8 rounded-full bg-[var(--accent)] border-4 border-[var(--card-bg)] shadow-lg 
+           cursor-nwse-resize active:scale-90 transition-transform flex items-center justify-center text-white;
+  }
+}
