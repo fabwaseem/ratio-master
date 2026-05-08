@@ -28,7 +28,7 @@ interface RatioInputProps {
 
 const RatioInput = ({ label, value, onChange, id, placeholder, symbol }: RatioInputProps) => (
   <div className="flex flex-col gap-3 w-full group">
-    <label htmlFor={id} className="text-[12px] uppercase tracking-[0.2em] font-black text-bau-black dark:text-bau-canvas ml-1 border-l-4 border-bau-red pl-2">
+    <label htmlFor={id} className="text-[12px] uppercase tracking-[0.2em] font-black text-[var(--fg)] ml-1 border-l-4 border-bau-red pl-2 transition-colors">
       {label}
     </label>
     <div className="relative">
@@ -190,10 +190,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen p-0 md:p-0 lg:p-0 overflow-x-hidden bg-bau-canvas dark:bg-bau-black selection:bg-bau-yellow selection:text-bau-black">
+    <div className="min-h-screen p-0 md:p-0 lg:p-0 overflow-x-hidden bg-[var(--bg)] selection:bg-bau-yellow selection:text-bau-black transition-colors duration-300">
       
       {/* Bauhaus Header / Navigation */}
-      <nav className="border-b-4 border-bau-black dark:border-bau-canvas bg-white dark:bg-bau-black p-6 lg:p-10 flex flex-col md:flex-row items-center justify-between gap-8 relative z-50">
+      <nav className="border-b-4 border-[var(--border)] bg-[var(--card-bg)] p-6 lg:p-10 flex flex-col md:flex-row items-center justify-between gap-8 relative z-50 transition-colors">
         <div className="flex items-center gap-6">
           <div className="flex -space-x-4">
             <div className="w-12 h-12 bau-circle bg-bau-red border-4 border-bau-black z-30" />
@@ -201,12 +201,12 @@ export default function App() {
             <div className="w-12 h-12 bg-bau-yellow border-4 border-bau-black rotate-45 z-10" />
           </div>
           <div>
-            <h1 className="text-4xl lg:text-5xl font-black uppercase leading-none tracking-tighter dark:text-bau-canvas">
+            <h1 className="text-4xl lg:text-5xl font-black uppercase leading-none tracking-tighter text-[var(--fg)]">
               Ratio<span className="text-bau-red">Master</span>
             </h1>
             <div className="flex items-center gap-2 mt-1">
-              <span className="h-1 w-12 bg-bau-black dark:bg-bau-canvas" />
-              <p className="text-[10px] font-black tracking-[0.4em] text-gray-400 uppercase">Constructivist Precision • v2.0</p>
+              <span className="h-1 w-12 bg-[var(--border)]" />
+              <p className="text-[10px] font-black tracking-[0.4em] text-gray-500 uppercase">Constructivist Precision • v2.0</p>
             </div>
           </div>
         </div>
@@ -214,13 +214,13 @@ export default function App() {
         <div className="flex items-center gap-4">
            <button 
             onClick={() => setIsDark(!isDark)}
-            className="bau-btn bg-white dark:bg-bau-black text-bau-black dark:text-bau-canvas flex items-center justify-center p-0 w-14 h-14"
+            className="bau-btn bg-[var(--card-bg)] text-[var(--fg)] flex items-center justify-center p-0 w-14 h-14"
           >
             {isDark ? <Sun size={24} /> : <Moon size={24} />}
           </button>
           <button 
             onClick={clear}
-            className="bau-btn bg-bau-red text-white flex items-center justify-center p-0 w-14 h-14"
+            className="bau-btn bg-bau-red text-white flex items-center justify-center p-0 w-14 h-14 active:shadow-none"
             title="Wipe Composition"
           >
             <Trash2 size={24} />
@@ -232,13 +232,13 @@ export default function App() {
       <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-140px)]">
         
         {/* Sidebar Controls */}
-        <div className="lg:col-span-4 border-r-4 border-bau-black dark:border-bau-canvas p-8 lg:p-12 space-y-12 bg-white dark:bg-bau-black">
+        <div className="lg:col-span-4 border-r-0 lg:border-r-4 border-[var(--border)] p-8 lg:p-12 space-y-12 bg-[var(--card-bg)] transition-colors">
           
           {/* Reference Input Block */}
           <div className="space-y-10 group">
             <div className="flex items-center gap-4">
               <div className="w-8 h-8 bg-bau-blue border-4 border-bau-black" />
-              <h2 className="text-2xl font-black uppercase tracking-tighter dark:text-bau-canvas">The Reference</h2>
+              <h2 className="text-2xl font-black uppercase tracking-tighter text-[var(--fg)]">The Reference</h2>
             </div>
             
             <div className="space-y-8">
@@ -266,12 +266,15 @@ export default function App() {
                     key={mult}
                     onClick={() => {
                       const baseW = parseFloat(w1) || 0;
-                      if (baseW) {
+                      const baseH = parseFloat(h1) || 0;
+                      if (baseW && baseH) {
                         const nextW = Math.round(baseW * mult);
-                        handleUpdate('w1', nextW.toString());
+                        const nextH = Math.round(baseH * mult);
+                        setW1(nextW.toString());
+                        setH1(nextH.toString());
                       }
                     }}
-                    className="bau-btn bg-bau-canvas dark:bg-white/5 border-2 text-xs font-black p-3 hover:bg-bau-blue hover:text-white"
+                    className="bau-btn bg-[var(--bg)] border-2 text-xs font-black p-3 hover:bg-bau-blue hover:text-white transition-all shadow-[var(--bau-shadow)]"
                   >
                     {mult}x
                   </button>
@@ -281,7 +284,7 @@ export default function App() {
 
             <button 
               onClick={swap}
-              className="bau-btn w-full bg-bau-yellow text-bau-black flex items-center justify-center gap-3 py-5"
+              className="bau-btn w-full bg-bau-yellow text-bau-black flex items-center justify-center gap-3 py-5 shadow-[var(--bau-shadow)]"
             >
               <ArrowRightLeft size={20} className="stroke-[3px]" />
               SWAP DIMENSIONS
@@ -289,7 +292,7 @@ export default function App() {
           </div>
 
           {/* Preset Sector */}
-          <div className="space-y-8 pt-10 border-t-4 border-bau-black dark:border-white/10">
+          <div className="space-y-8 pt-10 border-t-4 border-[var(--border)]">
             <h3 className="text-sm font-black uppercase tracking-[0.3em] text-gray-400">Standard Primitives</h3>
             <div className="grid grid-cols-2 gap-4">
               {PRESETS.map((preset) => (
@@ -303,11 +306,11 @@ export default function App() {
                       setH2(res.toString().includes('.') ? res.toFixed(2) : res.toString());
                     }
                   }}
-                  className="group relative flex flex-col p-5 border-4 border-bau-black dark:border-white/20 bau-card !shadow-[4px_4px_0px_0px_black] dark:!shadow-[4px_4px_0px_0px_white/20] hover:bg-bau-blue hover:text-white transition-all overflow-hidden"
+                  className="group relative flex flex-col p-5 border-2 md:border-4 border-[var(--border)] bau-card !shadow-[var(--preset-shadow)] hover:bg-bau-blue hover:text-white transition-all overflow-hidden"
                 >
-                  <div className={`absolute top-0 right-0 w-12 h-12 ${preset.color} border-l-4 border-b-4 border-bau-black group-hover:bg-white`} />
-                  <span className="text-xl font-black">{preset.name}</span>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest mt-1 opacity-60">
+                  <div className={`absolute top-0 right-0 w-12 h-12 ${preset.color} border-l-2 md:border-l-4 border-b-2 md:border-b-4 border-[var(--border)] group-hover:bg-white`} />
+                  <span className="text-xl font-black text-[var(--fg)] group-hover:text-white">{preset.name}</span>
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest mt-1 opacity-60 text-[var(--fg)] group-hover:text-white">
                     {preset.w} × {preset.h}
                   </span>
                 </button>
@@ -317,27 +320,27 @@ export default function App() {
         </div>
 
         {/* Visualization Sector */}
-        <div className="lg:col-span-8 flex flex-col bg-bau-yellow/5 dark:bg-bau-black/50 relative overflow-hidden">
+        <div className="lg:col-span-8 flex flex-col relative overflow-hidden bg-[var(--bg)]">
           
-          <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-[0.1] dark:opacity-[0.05]" 
-               style={{ backgroundImage: `radial-gradient(#121212 2px, transparent 2px)`, backgroundSize: '30px 30px' }} />
+          <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-[var(--pattern-opacity)]" 
+               style={{ backgroundImage: `radial-gradient(var(--pattern-color) 2px, transparent 2px)`, backgroundSize: '30px 30px' }} />
 
           {/* Canvas Body */}
           <div className="flex-1 p-8 lg:p-20 flex flex-col relative z-10">
             
             <div className="flex items-center justify-between mb-12">
               <div className="flex flex-col">
-                <span className="text-[10px] font-black border-l-4 border-bau-red pl-2 uppercase tracking-[0.4em] text-bau-black dark:text-bau-canvas">Visual Composition</span>
-                <span className="text-4xl font-black tracking-tighter dark:text-bau-canvas mt-1">THE SOLVER</span>
+                <span className="text-[10px] font-black border-l-4 border-bau-red pl-2 uppercase tracking-[0.4em] text-[var(--fg)]">Visual Composition</span>
+                <span className="text-4xl font-black tracking-tighter text-[var(--fg)] mt-1">THE SOLVER</span>
               </div>
-              <div className="bau-card bg-white dark:bg-bau-black px-6 py-4 flex items-center gap-6">
+              <div className="bau-card bg-[var(--card-bg)] px-6 py-4 flex items-center gap-6">
                  <div className="flex flex-col">
                    <span className="text-[8px] font-black uppercase tracking-[0.2em] text-gray-500">Fixed Ratio</span>
                    <span className="text-2xl font-mono font-black text-bau-blue">
                      {w1 && h1 ? (parseFloat(w1) / parseFloat(h1)).toFixed(2) : '0.00'}:1
                    </span>
                  </div>
-                 <div className="w-[2px] h-10 bg-bau-black dark:bg-white/20" />
+                 <div className="w-[2px] h-10 bg-[var(--border)] opacity-20" />
                  <Maximize2 className="text-bau-red stroke-[3px]" />
               </div>
             </div>
@@ -345,7 +348,7 @@ export default function App() {
             {/* Draggable Area */}
             <div 
               ref={canvasRef}
-              className="flex-1 bau-card !bg-white dark:!bg-bau-canvas/5 relative flex items-center justify-center p-12 overflow-hidden overflow-x-hidden min-h-[500px]"
+              className="flex-1 bau-card !bg-[var(--card-bg)] relative flex items-center justify-center p-12 overflow-hidden overflow-x-hidden min-h-[500px]"
             >
               {/* Reference Ghost */}
               {refStyle.width > 0 && (
@@ -363,13 +366,13 @@ export default function App() {
                   <motion.div
                     layout
                     style={{ width: `${targetStyle.width}px`, height: `${targetStyle.height}px` }}
-                    className="relative bg-bau-red/10 border-4 border-bau-red bau-card !shadow-[12px_12px_0px_0px_rgba(208,32,32,0.2)] flex items-center justify-center group/rect transition-all duration-300"
+                    className="relative bg-bau-red/10 border-4 border-bau-red bau-card flex items-center justify-center group/rect transition-all duration-300"
                   >
                     <div className="flex flex-col items-center">
                       <div className="w-12 h-12 bau-circle bg-bau-red text-white mb-4 border-4 border-bau-black rotate-45">
                         <Maximize2 size={24} />
                       </div>
-                      <span className="text-3xl font-mono font-black text-bau-black dark:text-bau-canvas">{w2} × {h2}</span>
+                      <span className="text-3xl font-mono font-black text-[var(--fg)]">{w2} × {h2}</span>
                       <span className="text-[10px] font-black text-bau-red mt-2 tracking-[0.2em] uppercase">Active Variable Scale</span>
                     </div>
 
@@ -386,10 +389,10 @@ export default function App() {
                     </motion.div>
                     
                     {/* Architectural Labels */}
-                    <div className="absolute -left-16 top-1/2 -translate-y-1/2 -rotate-90 text-[11px] text-bau-black dark:text-bau-canvas font-black tracking-[0.4em] bg-bau-yellow border-2 border-bau-black px-2 py-1">
+                    <div className="absolute -left-16 top-1/2 -translate-y-1/2 -rotate-90 text-[11px] text-bau-black font-black tracking-[0.4em] bg-bau-yellow border-2 border-bau-black px-2 py-1">
                       H2_{h2}PX
                     </div>
-                    <div className="absolute top-[-36px] left-1/2 -translate-x-1/2 text-[11px] text-bau-black dark:text-bau-canvas font-black tracking-[0.4em] bg-bau-blue text-white border-2 border-bau-black px-2 py-1">
+                    <div className="absolute top-[-36px] left-1/2 -translate-x-1/2 text-[11px] text-white font-black tracking-[0.4em] bg-bau-blue border-2 border-bau-black px-2 py-1">
                       W2_{w2}PX
                     </div>
                   </motion.div>
@@ -410,7 +413,7 @@ export default function App() {
                 {w2 && (
                   <button 
                     onClick={() => copyToClipboard('w2', w2)}
-                    className="absolute right-12 bottom-5 p-1 text-bau-black dark:text-bau-canvas hover:text-bau-blue transition-colors"
+                    className="absolute right-12 bottom-5 p-1 text-[var(--fg)] hover:text-bau-blue transition-colors"
                   >
                     {copied === 'w2' ? <Check size={20} className="text-bau-red" /> : <Copy size={20} />}
                   </button>
@@ -427,7 +430,7 @@ export default function App() {
                 {h2 && (
                   <button 
                     onClick={() => copyToClipboard('h2', h2)}
-                    className="absolute right-12 bottom-5 p-1 text-bau-black dark:text-bau-canvas hover:text-bau-blue transition-colors"
+                    className="absolute right-12 bottom-5 p-1 text-[var(--fg)] hover:text-bau-blue transition-colors"
                   >
                     {copied === 'h2' ? <Check size={20} className="text-bau-red" /> : <Copy size={20} />}
                   </button>
@@ -437,15 +440,15 @@ export default function App() {
           </div>
 
           {/* Bottom Footprint */}
-          <div className="bg-bau-black dark:bg-bau-canvas p-6 flex flex-col md:flex-row justify-between items-center gap-6 border-t-4 border-bau-black">
+          <div className="bg-[var(--border)] p-6 flex flex-col md:flex-row justify-between items-center gap-6 border-t-4 border-[var(--border)] transition-colors">
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 bau-circle bg-bau-yellow" />
-                <p className="text-[10px] font-black text-white dark:text-bau-black tracking-widest max-w-[200px]">
+                <p className="text-[10px] font-black text-[var(--bg)] tracking-widest max-w-[200px]">
                   FORM FOLLOWS FUNCTION • ARCHITECTURAL GRID ALIGNED
                 </p>
               </div>
               <div className="flex gap-4">
-                <div className="w-12 h-6 border-2 border-white/20 dark:border-black/20" />
+                <div className="w-12 h-6 border-2 border-[var(--card-bg)] opacity-30" />
                 <div className="w-12 h-6 bg-bau-red" />
                 <div className="w-12 h-6 bg-bau-blue" />
               </div>

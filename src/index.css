@@ -20,8 +20,11 @@
     --card-bg: #FFFFFF;
     --border: #121212;
     --accent: #D02020;
+    --pattern-color: #121212;
+    --pattern-opacity: 0.08;
     --bau-shadow: 4px 4px 0px 0px #121212;
     --bau-shadow-lg: 8px 8px 0px 0px #121212;
+    --preset-shadow: 4px 4px 0px 0px #121212;
   }
 
   .dark {
@@ -30,8 +33,11 @@
     --card-bg: #1A1A1A;
     --border: #F0F0F0;
     --accent: #F0C020;
+    --pattern-color: #F0F0F0;
+    --pattern-opacity: 0.05;
     --bau-shadow: 4px 4px 0px 0px #F0C020;
     --bau-shadow-lg: 8px 8px 0px 0px #F0C020;
+    --preset-shadow: 4px 4px 0px 0px rgba(255, 255, 255, 0.1);
   }
 
   body {
@@ -49,12 +55,12 @@
   }
 
   .bau-input {
-    @apply bg-[var(--card-bg)] border-2 md:border-4 border-[var(--border)] rounded-none px-5 py-4 font-mono text-xl 
+    @apply bg-[var(--card-bg)] border-2 md:border-4 border-[var(--border)] rounded-none px-5 py-4 font-mono text-xl text-[var(--fg)]
            transition-all outline-none focus:bg-bau-yellow/10 focus:shadow-[var(--bau-shadow-lg)];
   }
 
   .bau-btn {
-    @apply relative px-6 py-3 border-2 md:border-4 border-[var(--border)] rounded-none font-bold text-sm tracking-widest 
+    @apply relative px-6 py-3 border-2 md:border-4 border-[var(--border)] rounded-none font-bold text-sm tracking-widest text-[var(--fg)]
            shadow-[var(--bau-shadow)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all;
   }
 
@@ -63,7 +69,7 @@
   }
 
   .bau-handle {
-    @apply absolute w-10 h-10 rounded-full bg-bau-red border-4 border-bau-black shadow-[4px_4px_0px_0px_black]
+    @apply absolute w-10 h-10 rounded-full bg-bau-red border-4 border-[var(--border)] shadow-[var(--bau-shadow)]
            cursor-nwse-resize active:scale-95 transition-transform flex items-center justify-center text-white z-50;
   }
 }
