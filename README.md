@@ -1,20 +1,41 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# RatioMaster
 
-# Run and deploy your AI Studio app
+An aspect ratio calculator for designers, developers and photographers. Enter a reference size and one side of the new size, and RatioMaster solves the other side instantly.
 
-This contains everything you need to run your app locally.
+**Live:** https://ratio-master.vercel.app
 
-View your app in AI Studio: https://ai.studio/apps/15cfb949-03d9-4308-bb06-9bc723880441
+## Features
 
-## Run Locally
+- Four linked fields: reference width and height, target width and height. Fill three and the fourth is calculated as you type
+- One-tap presets for 16:9, 4:3, 1:1, 3:2, 9:16 and 21:9
+- Quick scale buttons (0.5x, 1.5x, 2x, 3x, 4x, 8x) that resize both dimension pairs at once
+- Swap axes to flip width and height
+- Copy any result to the clipboard
+- Light and dark themes
+- Bauhaus-inspired interface with bold primary colours and hard shadows
+- Runs entirely in the browser, with no backend and no tracking
 
-**Prerequisites:**  Node.js
+## Tech stack
 
+React 19, TypeScript, Vite, Tailwind CSS 4, Motion, Lucide icons.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Quick start
+
+```bash
+git clone https://github.com/fabwaseem/ratio-master.git
+cd ratio-master
+npm install
+npm run dev        # http://localhost:3000
+```
+
+Other scripts: `npm run build`, `npm run preview`, `npm run lint` (type check). No environment variables are needed.
+
+## Deploy
+
+It is a static Vite build, so any static host works (`npm run build`, output in `dist/`). The live site runs on Vercel.
+
+## License
+
+[MIT](LICENSE)
+
+Built by [Waseem Anjum](https://fabwaseem.com).
